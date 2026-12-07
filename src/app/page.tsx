@@ -13,7 +13,7 @@ export default function HomePage(): React.JSX.Element {
     if (redirectedRef.current) return;
 
     const hash = window.location.hash;
-    if (hash && hash.includes('type=recovery')) {
+    if (hash && (hash.includes('type=recovery') || hash.includes('type=invite'))) {
       redirectedRef.current = true;
       router.replace(`/reset-password${hash}`);
       return;

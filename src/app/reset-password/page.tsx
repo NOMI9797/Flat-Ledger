@@ -37,7 +37,7 @@ export default function ResetPasswordPage(): React.JSX.Element {
     const refreshToken = params.get('refresh_token');
     const type = params.get('type');
 
-    if (type === 'recovery' && accessToken && refreshToken) {
+    if ((type === 'recovery' || type === 'invite') && accessToken && refreshToken) {
       // Exchange the tokens to establish a session
       supabase.auth
         .setSession({ access_token: accessToken, refresh_token: refreshToken })
@@ -133,8 +133,8 @@ export default function ResetPasswordPage(): React.JSX.Element {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <span className="text-5xl mb-3 block">🔒</span>
-          <h1 className="text-2xl font-bold text-white">Reset Password</h1>
-          <p className="text-slate-400 mt-2 text-sm">Enter your new password below</p>
+          <h1 className="text-2xl font-bold text-white">Set Your Password</h1>
+          <p className="text-slate-400 mt-2 text-sm">Choose a password to start using FlatLedger</p>
         </div>
 
         <div className="bg-bg-card rounded-3xl p-6 border border-slate-700/50">
@@ -149,7 +149,7 @@ export default function ResetPasswordPage(): React.JSX.Element {
             name="password"
             render={({ field: { onChange, onBlur, value } }) => (
               <Input
-                label="New Password"
+                label="Password"
                 placeholder="Minimum 8 characters"
                 type="password"
                 autoComplete="new-password"
@@ -179,7 +179,7 @@ export default function ResetPasswordPage(): React.JSX.Element {
           />
 
           <Button
-            label="Update Password"
+                label="Set Password"
             onPress={handleSubmit(onSubmit)}
             isLoading={isSubmitting}
             fullWidth
