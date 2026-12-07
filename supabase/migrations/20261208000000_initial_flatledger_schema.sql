@@ -234,6 +234,6 @@ grant usage on schema public to anon, authenticated;
 grant select on public.profiles, public.group_expenses, public.expense_participants, public.collections to authenticated;
 grant select, insert, update, delete on public.personal_expenses to authenticated;
 grant delete on public.group_expenses to authenticated;
-grant update, delete on public.collections to authenticated;
+grant insert, update, delete on public.collections to authenticated;
 grant execute on function public.create_group_expense(numeric, text, text, date, jsonb) to authenticated;
 grant execute on function public.update_group_expense(uuid, numeric, text, text, date, jsonb) to authenticated;
